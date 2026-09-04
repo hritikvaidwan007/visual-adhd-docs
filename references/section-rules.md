@@ -14,17 +14,17 @@ One memorable sentence grounded in implementation or requirements.
 
 Examples:
 
-> ReAct may decide how to talk. Code decides what the form state means.
+> The client sends intent. The server decides what gets persisted.
 
-> Preview is reversible. Save is the mutation boundary.
+> Validation is synchronous. Writes happen only after confirmation.
 
 ## Mental model
 
 Use analogies sparingly; always state the limit:
 
 ```markdown
-Think of the assistant as a receptionist and the controller as the records clerk.
-The analogy is only about responsibility — both may run in the same process.
+Think of the API as the front desk and the service layer as the back office.
+The analogy is only about responsibility — they may live in the same deployable unit.
 ```
 
 ## Easy example

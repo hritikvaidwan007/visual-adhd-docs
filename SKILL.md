@@ -1,6 +1,6 @@
 ---
 name: visual-adhd-docs
-description: Create or update visual-first, ADHD-friendly Markdown explainers with Mermaid diagrams, tables, and file maps in docs/adhd-docs/. Use whenever the user asks to explain something visually, document architecture or request flow, simplify a complex topic, show before/after, write Confluence-ready docs with diagrams, or create an easy-to-scan repo explainer — even if they only say "draw a diagram" or "make this ADHD-friendly". Prioritize Mermaid over prose. Do not use for code-only tasks, brief chat answers, or docs outside the repository.
+description: Create or update visual-first, ADHD-friendly Markdown explainers with Mermaid diagrams, tables, and file maps. Default output is docs/adhd-docs/ in the current repo. Use whenever the user asks to explain something visually, document architecture or request flow, simplify a complex topic, show before/after, or create an easy-to-scan explainer — even if they only say "draw a diagram" or "ADHD-friendly". Works in any codebase. Compatible with Cursor, Codex, and Claude Code. Prioritize Mermaid over prose. Do not use for code-only tasks or brief answers with no doc file.
 ---
 
 # Visual-First ADHD Documentation
@@ -9,11 +9,13 @@ Create a Markdown document understood mainly by **looking at it**.
 
 > **Visuals carry the explanation. Text supports the visuals.**
 
-Output path (always):
+Default output path:
 
 ```text
 docs/adhd-docs/<descriptive-kebab-case>.md
 ```
+
+If the user names a different folder or file, follow their path. Create `docs/adhd-docs/` when using the default.
 
 ---
 
@@ -99,7 +101,7 @@ Use this to choose diagrams — see [diagram-guide.md](references/diagram-guide.
 Do not invent endpoints, tables, events, or implementation status. Label uncertainty:
 
 ```markdown
-> **Assumption:** Preview state appears process-local; deployment config was not verified.
+> **Assumption:** Session state is in-memory only; production config was not verified.
 ```
 
 ---

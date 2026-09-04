@@ -1,83 +1,85 @@
 # Diagram selection guide
 
+Generic patterns — rename nodes to match the project (services, modules, classes, jobs).
+
 ## Flowchart
 
 Use for: processing steps, decisions, routing, happy/fallback paths.
 
 ```mermaid
 flowchart LR
-    User[User] --> Agent[Assistant]
-    Agent --> Preview[Preview value]
-    Preview --> Approval{Approved?}
-    Approval -->|yes| Save[Save draft]
-    Approval -->|no| Edit[Edit value]
+    Client[Client] --> API[API]
+    API --> Validate{Valid?}
+    Validate -->|yes| Process[Process]
+    Validate -->|no| Error[Return error]
+    Process --> Store[(Database)]
 ```
 
 ## Sequence diagram
 
-Use when timing and ownership matter: request routing, service calls, tool invocation.
+Use when timing and ownership matter: HTTP calls, message queues, RPC, CLI to server.
 
 ```mermaid
 sequenceDiagram
-    participant User
-    participant Agent
-    participant Tool
-    participant Backend
-    User->>Agent: Provide value
-    Agent->>Tool: Preview update
-    Tool-->>User: Ask for approval
-    User->>Agent: Approve
-    Agent->>Tool: Save approved preview
-    Tool->>Backend: Patch draft
+    participant Client
+    participant API
+    participant Service
+    participant DB
+    Client->>API: Request
+    API->>Service: Handle
+    Service->>DB: Read / write
+    DB-->>Service: Result
+    Service-->>API: Response
+    API-->>Client: Response
 ```
 
 ## State diagram
 
-Use for modes or lifecycle: pending preview, approval, cancellation, retries.
+Use for modes or lifecycle: draft, pending, approved, failed, retry.
 
 ```mermaid
 stateDiagram-v2
-    [*] --> Active
-    Active --> PendingPreview: Value provided
-    PendingPreview --> Completed: Approved
-    PendingPreview --> Active: Edited
-    Completed --> [*]
+    [*] --> Idle
+    Idle --> Processing: Request received
+    Processing --> Done: Success
+    Processing --> Failed: Error
+    Failed --> Idle: Retry
+    Done --> [*]
 ```
 
 ## Responsibility map
 
-Who owns what:
+Who owns what (layers, teams, or runtime boundaries):
 
 ```mermaid
 flowchart TB
-    LLM[LLM] -->|wording and tool choice| Conversation[Conversation]
-    Code[Code] -->|schema, state, validation| FormState[Form state]
-    FormState --> Backend[Backend draft]
+    UI[UI layer] -->|user actions| API[API layer]
+    API -->|business rules| Domain[Domain layer]
+    Domain -->|persistence| Data[Data layer]
 ```
 
 Follow with a memorable rule, e.g.:
 
-> The LLM chooses how to communicate. Code decides what the system state means.
+> The API validates shape. The domain layer decides business outcomes.
 
 ## State ownership map
 
-When multiple stores exist:
+When multiple stores or caches exist:
 
 ```mermaid
 flowchart LR
-    Messages[Conversation] --> Checkpointer[Checkpointer]
-    Draft[Saved draft] --> Backend[Backend]
-    Preview[Pending preview] --> Store[Controller store]
-    Store -. process-local .-> Memory[(Memory)]
+    Session[Session] --> Cache[(Cache)]
+    Record[Record] --> DB[(Database)]
+    Job[Job status] --> Queue[Queue]
 ```
 
 Always add a table:
 
 | State | Owner | Persistence | Risk |
 |-------|-------|-------------|------|
-| Conversation | Checkpointer | Durable when configured | Env dependent |
-| Draft | Backend | Durable | Backend availability |
-| Pending preview | Controller store | Process-local | Lost on restart |
+| Session | API gateway | TTL in cache | Lost on eviction |
+| Record | Service | Durable DB | Migration drift |
+| Job status | Worker | Queue | Duplicate processing |
 
 ## File map
 
@@ -85,9 +87,9 @@ Only files directly involved:
 
 ```mermaid
 flowchart TB
-    Agent[agent.py] --> Graph[graph.py]
-    Graph --> Tools[tools.py]
-    Tools --> Store[controller_store.py]
+    Entry[main.ts] --> Router[router.ts]
+    Router --> Handler[handler.ts]
+    Handler --> Repo[repository.ts]
 ```
 
 Follow with a responsibility table — not a full directory listing.
@@ -98,4 +100,4 @@ Separate diagrams when the change is architectural.
 
 | Area | Before | After | Why it matters |
 |------|--------|-------|----------------|
-| Writes | Direct | Preview then approval | Prevents accidental changes |
+| Data path | Direct DB write | Queue then worker | Decouples peak load |

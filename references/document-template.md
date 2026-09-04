@@ -35,7 +35,7 @@ What this means:
 | What is this? | <answer> |
 | Why is it needed? | <answer> |
 | What does code control? | <answer> |
-| What does the LLM or user control? | <answer> |
+| What does the user or client control? | <answer> |
 | What is persisted? | <answer> |
 | What is the main risk? | <answer> |
 

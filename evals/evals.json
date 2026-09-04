@@ -3,21 +3,21 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Explain how the WM audit read proxy works (GET /api/v1/audit/events) — visually, for someone with ADHD. Save it in this repo under docs/adhd-docs.",
-      "expected_output": "A new or updated Markdown file under docs/adhd-docs/ with Mermaid diagrams, read-this-first summary, request flow, and component responsibilities grounded in the actual WM code.",
+      "prompt": "Explain how the checkout API works in this repo — visually, ADHD-friendly. Save under docs/adhd-docs.",
+      "expected_output": "Markdown under docs/adhd-docs/ with overview diagram, request flow, and component table grounded in actual code.",
       "files": [],
       "expectations": [
         "Output path is under docs/adhd-docs/",
         "Document contains a 'Read this first' or equivalent summary near the top",
         "Document contains at least two mermaid code fences",
-        "Document includes a table (manager summary, comparison, or responsibility)",
+        "Document includes at least one table",
         "No application source files were modified"
       ]
     },
     {
       "id": 2,
-      "prompt": "I need a before-and-after visual doc for switching the audit testing UI from calling Python :8120 directly to going through WM :8086. Put it in docs/adhd-docs.",
-      "expected_output": "Before/after diagrams, comparison table, and clear unchanged boundaries for the testing UI proxy change.",
+      "prompt": "Write a before-and-after visual doc for our database migration from single-table orders to normalized schema. Put it in docs/adhd-docs.",
+      "expected_output": "Separate before/after diagrams, comparison table, and unchanged boundaries.",
       "files": [],
       "expectations": [
         "Output path is under docs/adhd-docs/",
@@ -29,12 +29,12 @@
     },
     {
       "id": 3,
-      "prompt": "Draw me an architecture diagram explaining the assistant + rule engine compliance flow (download rules, preview, no scoring). ADHD-friendly doc in docs/adhd-docs.",
-      "expected_output": "Sequence or flowchart showing assistant, rule engine, and WM; main rule that assistant reads rules but does not score.",
+      "prompt": "Draw an architecture doc for the auth middleware — how a request gets validated end to end. Easy to skim, docs/adhd-docs.",
+      "expected_output": "Sequence or flowchart from client through middleware to handler; main rule about what validates what.",
       "files": [],
       "expectations": [
         "Output path is under docs/adhd-docs/",
-        "Document states a clear main rule about read-only compliance vs evaluation",
+        "Document states a clear main rule or ownership boundary",
         "Document contains at least one sequenceDiagram or flowchart mermaid block",
         "Success checklist or verification section with observable items",
         "No application source files were modified"
