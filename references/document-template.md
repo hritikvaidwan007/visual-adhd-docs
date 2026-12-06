@@ -12,6 +12,26 @@ Read this first:
 - **User outcome:** <what changes for the user>
 - **Current risk:** <important known risk, or "No major risk identified">
 
+## 0. Core Memory
+
+> Close this tab. Can you redraw the system, state the main rule, and name the biggest pitfall? If yes, the doc worked. If not, the details above won't stick.
+
+```mermaid
+mindmap
+  root((<service name>))
+    <top-level branch 1>
+      <child>
+      <child>
+    <top-level branch 2>
+      <child>
+```
+
+The three things to remember:
+
+- **Rule:** <main rule, verbatim — the one sentence from Section 3>
+- **Boundary:** <what this system owns vs what it delegates>
+- **Pitfall:** <the one mistake that causes the most damage>
+
 ## 1. One-Screen Overview
 
 <One sentence introducing the diagram.>

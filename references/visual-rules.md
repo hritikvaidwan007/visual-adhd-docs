@@ -51,12 +51,37 @@ No long prose-only sections in a row.
 
 Layers: overview → manager summary → main rule → main flow → specialised flows → state → validation/errors → file map → risks/verification.
 
+## Core memory (Rule 4.5)
+
+After reading the first screen, the reader should be able to:
+
+- **Redraw** the system in one diagram (mindmap or one-screen overview)
+- **State** the main rule verbatim
+- **Name** the biggest pitfall
+
+This is the retention test, not just a comprehension test. A doc that fails this layer wastes the reader's working memory on details they will forget before they reach the next tab.
+
 ## Low working-memory load (Rule 5)
 
 - One idea per section; short labels; consistent names
 - Paragraphs ≤ 4 sentences
 - 3–7 primary nodes per diagram
 - No unexplained acronyms
+
+## File map (Rule 6)
+
+Every architecture doc must have a file map table in the first 200 lines
+or linked from the first screen. Format:
+
+| File | Owns |
+|------|------|
+| `path/to/file.py` | one verb phrase |
+
+Rules:
+- One file per row — never group.
+- Owns column = one verb phrase (validates, routes, caches, renders).
+- Every file referenced in the document must appear here.
+- Symlinks and generated files are omitted unless the reader must touch them.
 
 ## Visual density targets
 

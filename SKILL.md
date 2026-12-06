@@ -63,13 +63,19 @@ rg "<important-term>"
 
 Read enough code for end-to-end behaviour. Do not scan unrelated areas.
 
-### 4. Build a mental model (internal)
+### 4. Run the central thinking system
+
+Load [references/thinking-system.md](references/thinking-system.md) and complete
+all five steps before choosing diagram types. Its output is the feature list →
+diagram assignment → count cap. Do not skip this step.
+
+### 5. Build a mental model (internal)
 
 Identify: caller, entry point, services, state owners, persistence, validation, approval, side effects, failure paths, key files.
 
 Use this to choose diagrams — see [diagram-guide.md](references/diagram-guide.md).
 
-### 5. Classify document type
+### 6. Classify document type
 
 | Type | Primary visuals |
 |------|-----------------|
@@ -81,7 +87,7 @@ Use this to choose diagrams — see [diagram-guide.md](references/diagram-guide.
 | Code / module | entry map, call flow, file map, example trace |
 | Concept | mental model, comparison table, misconception fix |
 
-### 6. Write the document
+### 7. Write the document
 
 1. Read [document-template.md](references/document-template.md) — use as default skeleton; skip sections that genuinely do not apply.
 2. Apply [visual-rules.md](references/visual-rules.md) and [mermaid-quality.md](references/mermaid-quality.md).

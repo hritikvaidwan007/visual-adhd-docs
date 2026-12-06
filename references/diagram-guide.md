@@ -1,5 +1,48 @@
 # Diagram selection guide
 
+## Quick diagram picker
+
+| I need to show... | Pick this |
+|---|---|
+| How a request moves through the system | Sequence diagram |
+| What the system is made of (components) | Flowchart with subgraphs |
+| States and transitions | State diagram |
+| Where files/modules live and what they own | File map table |
+| The whole system in one picture | **Mindmap** |
+| Error paths and fallbacks | Decision tree (flowchart) |
+| Who owns what state | State ownership table |
+
+If unsure, start with a flowchart — split later if it mixes concerns.
+
+## Mindmap
+
+Use for: the whole system in one picture, "what calls what", where things live in the repo. Best in the opening section as the first visual the reader sees.
+
+```mermaid
+mindmap
+  root((your-service))
+    Entry
+      HTTP server
+      Auth / gateway
+    Agent
+      prompt + tools
+      hooks + memory
+    State
+      in-process cache
+      conversation history
+    External
+      LLM provider
+      Data store
+      Rule engine
+```
+
+**Rules:**
+- Root = service name. 2–4 top-level branches. 2–4 children per branch.
+- Keep labels to 1–3 words. Long labels belong in a file map table, not the mindmap.
+- One mindmap per doc — it anchors the Core Memory section, not the whole doc.
+- If the system has more than ~12 leaf nodes, split into two mindmaps (e.g. "internal" vs "external").
+
+
 Generic patterns — rename nodes to match the project (services, modules, classes, jobs).
 
 ## Flowchart
