@@ -1,0 +1,27 @@
+SKILL.md
+  s_fdaaefa04fd5ac::t_2c673749759e1d 66-72,78,90
+references/diagram-guide.md
+  s_fdaaefa04fd5ac::t_1ffe13344181f2 3-45
+references/document-template.md
+  s_fdaaefa04fd5ac::t_89a9e4f725b92b 15-34
+references/thinking-system.md
+  s_fdaaefa04fd5ac::t_b6cd38d17a4d76 1-85
+references/visual-rules.md
+  s_fdaaefa04fd5ac::t_991e269341ba72 54-63,71-85
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "013f795cf8cf0166e98ed3d310e638fd514c4d3c",
+  "prompts": {},
+  "sessions": {
+    "s_fdaaefa04fd5ac": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "0614bf5a-c9c2-48c7-8eb7-e73073db6ce2",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "hritik.vaidwan <hritik.vaidwan@telekom-digital.com>"
+    }
+  }
+}
